@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-W958PC365V"></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-W958PC365V');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Holly Krambeck | WBG Technology Innovation Office Manager Application</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav" id="navbar">
+        <div class="container">
+            <div class="nav-container">
+                <div class="logo">Holly Krambeck</div>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#chat">AI Chat</a></li>
+                    <li><a href="#vision">Vision</a></li>
+                    <li><a href="#experience">Experience</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#work">Current Programs</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero" id="home" style="background-image: url('img/holly-google.jpg')">
+        <div class="overlay"></div>
+        <div class="hero-content">
+            <h1>Innovation for Impact</h1>
+            <span class="subtitle">Application for the WBG Technology Innovation Office</span>
+            <a href="#chat" class="cta-button">Interview my Bot</a>
+        </div>
+    </header>
+
+    <!-- About This Website Section -->
+    <section class="section" id="about">
+        <div class="container">
+            <h2 class="section-title">Start Here: About This Website</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p><strong>Dear Selection Committee:</strong></p>
+                    <p>When I learned about the WBG Technology Innovation Office Manager position, I knew this was the perfect opportunity to combine my 20 years of international development and management experience with my passion for innovation with emerging technologies. Rather than submit a traditional application, I decided to demonstrate my commitment and technical capabilities by building this interactive website as a companion to my application materials.</p>
+
+                    <p><strong>Chat Bot</strong> | I built an AI-powered chatbot implementing a full Retrieval Augmented Generation (RAG) system with Node.js and OpenAI's APIs, using ChatGPT as my coding copilot. First, I created a knowledge base from my CV, performance reviews, and cover letter. Then, I used an OpenAI model to program the system to chunk documents semantically and generate embeddings. The architecture includes tag-based boosting for topics like "leadership" and "innovation," weighted scoring that prioritizes different document types (e.g., CV over cover letter), and strict response prompting that mitigates hallucination risk.</p>
+
+                    <p><strong>Website Design</strong> | I coded this website using HTML, CSS, and JavaScript with my favorite Bootstrap template, using Claude.ai as my coding companion. My family served as user testers, suggesting UI improvements, as well as this "Start Here" section.❤️</p>
+
+                    <p>Thank you for taking the time to review my application.</p>
+                </div>
+                <div class="repo-screenshot">
+                    <div style="margin-bottom: 2rem;">
+                        <img src="img/prompt.png" alt="VS Code Development Environment" style="width: 100%; max-width: 500px; border: 1px solid #ddd; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);" />
+                        <p style="text-align: center; margin-top: 1rem; color: #666; font-size: 0.9rem;">My VS Code development environment showing the chatbot OpenAPI prompt</p>
+                    </div>
+                    <div style="margin-bottom: 2rem;">
+                        <img src="img/render.png" alt="GitHub Repository and Deployment" style="width: 100%; max-width: 500px; border: 1px solid #ddd; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);" />
+                        <p style="text-align: center; margin-top: 1rem; color: #666; font-size: 0.9rem;">My website deployment pipeline, using Render.com</p>
+                    </div>
+                    <div style="margin-bottom: 2rem;">
+                        <img src="img/github.png" alt="GitHub Repository Overview" style="width: 100%; max-width: 500px; border: 1px solid #ddd; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);" />
+                        <p style="text-align: center; margin-top: 1rem; color: #666; font-size: 0.9rem;">Complete GitHub repository showing project structure and development history</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Chat Interface -->
+    <section class="section" id="chat">
+        <div class="container">
+            <h2 class="section-title">Interview My Bot</h2>
+            <p style="text-align: center; margin-bottom: 2rem; color: #666; max-width: 600px; margin-left: auto; margin-right: auto;">
+                I built a virtual interview assistant! Responses are <u>strictly</u> based on my CV, cover letter, and FY25 OPE review and feedback.
+            </p>
+            
+            <div class="chat-interface" id="chatInterface">
+                <div class="chat-header" id="chatHeader">
+                    <h3>💬 Virtual Interview</h3>
+                </div>
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message bot">
+                        <p>👋 Hello! I'm Holly's virtual assistant. Ask me about her <strong>16 years of World Bank experience</strong>, <strong>technology work and innovations</strong>, <strong>strategic partnerships</strong>, or <strong>leadership</strong>. What would you like to know? Make sure you ask for examples!</p>
+                    </div>
+                </div>
+                <div class="chat-input-container">
+                    <input type="text" class="chat-input" id="chatInput" placeholder="Ask about partnerships, leadership, innovation, or technical skills...">
+                    <button class="send-button" id="sendButton">Send</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vision Section -->
+    <section class="section" id="vision">
+        <div class="container">
+            <h2 class="section-title">My Vision for ITSTI</h2>
+            <div class="vision-grid">
+                <div class="vision-card">
+                    <div class="vision-icon innovation-icon">
+                        💡
+                    </div>
+                    <h3>Innovation as a Service</h3>
+                    <p> In collaboration with the ITS Leadership Team, make frontier technologies and new digital solutions accessible to every WBG team through problem scoping, design guidance, experimentation support, and <strong>reusable, scaleable solutions</strong>.</p>
+                </div>
+                <div class="vision-card">
+                    <div class="vision-icon partnership-icon">
+                        🤝
+                    </div>
+                    <h3>Strategic Partnerships</h3>
+                    <p>Expand the ITSTI global innovation network to co-create impactful tech solutions with leading firms, donors, international organizations, academia, and other internal teams.</p>
+                </div>
+                <div class="vision-card">
+                    <div class="vision-icon excellence-icon">
+                        ⚙️
+                    </div>
+                    <h3>Innovation Capacity Building</h3>
+                    <p>Position ITSTI as the WBG hub for building capacity of teams to design and implement their own innovative digital solutions.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section class="section" id="experience">
+        <div class="container">
+            <h2 class="section-title">Experience</h2>
+            <div class="experience-header">
+                <div class="action-links">
+                    <a href="https://drive.google.com/file/d/16Suer-DLOnHB1CiVup8C9PfUpl06MGC7/view?usp=sharing" class="action-link" target="_blank">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20Z"/>
+                        </svg>
+                        View CV
+                    </a>
+                    <a href="https://www.linkedin.com/in/holly-krambeck/" class="action-link" target="_blank">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19S5.19 5.95 5.19 6.88A1.69 1.69 0 0 0 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/>
+                        </svg>
+                        LinkedIn Profile
+                    </a>
+                </div>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <h3>Development Data Partnership</h3>
+                        <p><strong>Founded & Lead (Present)</strong></p>
+                        <p>Created WBG's first public-private data partnership program. Negotiated 30+ partnerships with tech companies like Meta and Google, supporting 400+ projects. Developed sustainable funding model with 12 member organizations paying annual dues.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <h3>World Bank Data Lab</h3>
+                        <p><strong>Founded & Lead (Present)</strong></p>
+                        <p>Built first cross-VPU technical community of practice around data science. The Lab connects operations to data solutions, streamlines external partnerships, and builds capacity of WB to integrate modern data solutions in ops and research. Lab is self-funded through innovative program design.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <h3>World Bank Open Transport Data Program</h3>
+                        <p><strong>Program Designer & Leader</strong></p>
+                        <p>Led development of open-source applications that have been translated into multiple languages and used across regions, including a national crash reporting system that has been signed into law in the Philippines, and innovative methods to solve challenges, like using taxi GPS data to optimize traffic signals in Cebu.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <h3>World Bank Task Team Leader</h3>
+                        <p><strong>$953M Infrastructure Loans and Grants</strong></p>
+                        <p>Coordinated 40+ staff across East and Southeast Asia for a complex portfolio of infrastructure loans and innovations to improve how transport agencies collect, manage, and use data. Managed complex procurement processes and government relationships. Received multiple VPU awards for innovation.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <h3>Parsons Brinckerhoff</h3>
+                        <p><strong>Private Sector Experiennce</strong></p>
+                        <p>For one of the US's oldest civil engineering firms, managed and supported transportation infrastructure consulting engagements in the US, Panama, China and Malaysia. Work included project impact evaluation, project finance, public-private partnership due diligence, and carbon finance advisory.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<!-- Skills Section -->
+    <section class="section" id="skills">
+        <div class="container">
+            <h2 class="section-title">Technical Skills</h2>
+            <div class="experience-header">
+                <div class="action-links">
+                    <a href="http://www.the-communique.org/" class="action-link" target="_blank">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M16.36,14C16.44,13.34 16.5,12.68 16.5,12C16.5,11.32 16.44,10.66 16.36,10H19.74C19.9,10.64 20,11.31 20,12C20,12.69 19.9,13.36 19.74,14M14.59,19.56C15.19,18.45 15.65,17.25 15.97,16H18.92C17.96,17.65 16.43,18.93 14.59,19.56M14.34,14H9.66C9.56,13.34 9.5,12.68 9.5,12C9.5,11.32 9.56,10.65 9.66,10H14.34C14.43,10.65 14.5,11.32 14.5,12C14.5,12.68 14.43,13.34 14.34,14M12,19.96C11.17,18.76 10.5,17.43 10.09,16H13.91C13.5,17.43 12.83,18.76 12,19.96M8,8H5.08C6.03,6.34 7.57,5.06 9.4,4.44C8.8,5.55 8.35,6.75 8,8M5.08,16H8C8.35,17.25 8.8,18.45 9.4,19.56C7.57,18.93 6.03,17.65 5.08,16M4.26,14C4.1,13.36 4,12.69 4,12C4,11.31 4.1,10.64 4.26,10H7.64C7.56,10.66 7.5,11.32 7.5,12C7.5,12.68 7.56,13.34 7.64,14M12,4.03C12.83,5.23 13.5,6.57 13.91,8H10.09C10.5,6.57 11.17,5.23 12,4.03M18.92,8H15.97C15.65,6.75 15.19,5.55 14.59,4.44C16.43,5.07 17.96,6.34 18.92,8M12,2C6.47,2 2,6.5 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z"/>
+                        </svg>
+                        Personal Website
+                    </a>
+                    <a href="http://www.the-communique.org/portfolio" class="action-link" target="_blank">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M20.71,7.04C21.1,6.65 21.1,6 20.71,5.63L18.37,3.29C18,2.9 17.35,2.9 16.96,3.29L15.12,5.12L18.87,8.87M3,17.25V21H6.75L17.81,9.93L14.06,6.18L3,17.25Z"/>
+                        </svg>
+                        Coding Portfolio
+                    </a>
+                </div>
+            </div>
+            <div class="skills-clean">
+                <div class="skill-item">
+                    <h3>SAFe 6.0 Agilist (SA) Certified</h3>
+                    <p>ID 12974753-8239 • Valid until May 2026</p>
+                </div>
+                
+                <div class="skill-item">
+                    <h3>Python Development</h3>
+                    <p>Intermediate app development and data science. Experience with pandas, Tkinter, requests, BeautifulSoup, selenium, Flask, numpy, matplotlib, seaborn, LangChain, OpenAI APIs.</p>
+                </div>
+                
+                <div class="skill-item">
+                    <h3>Web Development</h3>
+                    <p>Intermediate full-stack development with HTML, CSS, JavaScript, Bootstrap, Python Flask, and Render and Heroku deployment platforms.</p>
+                </div>
+                
+                <div class="skill-item">
+                    <h3>Geospatial Information Systems</h3>
+                    <p>Advanced experience with OSM iD Editor, ESRI ArcGIS, and QGIS. Intermediate experience with web-based mapping platforms such as FourSquare.</p>
+                </div>
+                
+                <div class="skill-item">
+                    <h3>Design & Multimedia</h3>
+                    <p>Advanced experience with the full Adobe Creative Suite: Photoshop, Illustrator, InDesign, Designer.</p>
+                </div>
+                
+                <div class="skill-item">
+                    <h3>Databases & Analytics</h3>
+                    <p>Beginner experience with SQLite and PostgreSQL. Specialized tools: Monte-Carlo simulation (Crystal Ball), Linear programming (OPL Studio, Excel), Discrete choice travel demand modeling (Bio-Geme).</p>
+                </div>
+                
+                <div class="skill-item">
+                    <h3>Languages</h3>
+                    <p>Mandarin Chinese — Speaking: Good, Reading & Writing: Fair</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+        <!-- Deep Dive Section -->
+        <section class="section" id="work">
+            <div class="container">
+                <h2 class="section-title">Current Programs</h2>
+                <p style="text-align: center; margin-bottom: 50px; font-size: 18px; color: var(--text-secondary); max-width: 600px; margin-left: auto; margin-right: auto;">
+                    Explore the Development Data Partnership and WB Data Lab
+                </p>
+                <div class="contact-grid">
+                    <a href="https://datapartnership.org" target="_blank" class="contact-item-link">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <img src="img/ddp.png" alt="Data Partnership Logo" style="height: 64px; width: auto;" />
+                            </div>
+                            <h3>Data Partnership</h3>
+                            <p>datapartnership.org</p>
+                            <small>Flagship Public-Private Data Partnership Program</small>
+                        </div>
+                    </a>
+                    <a href="https://datapartnership.org/projects/" target="_blank" class="contact-item-link">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <img src="img/data-lab.png" alt="Data Lab Logo" style="height: 64px; width: auto;" />
+                            </div>
+                            <h3>Data Lab Portfolio</h3>
+                            <p>Data Lab Projects</p>
+                            <small>Reusable Code and Training Packages Shared through Development Data Partnership</small>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <p>&copy; 2025 Holly Krambeck. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="animations.js"></script>
+    <script type="module" src="chatbot-main.js"></script>
+</body>
+</html>
