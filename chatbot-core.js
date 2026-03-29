@@ -61,7 +61,7 @@ export class HollyChatbot {
 
         // Validate password against server before proceeding
         try {
-            const res = await fetch('/auth', {
+            const res = await fetch('/unlock', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ password: input })

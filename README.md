@@ -1,6 +1,6 @@
 # c-analyst
 
-An interactive portfolio website for Holly Krambeck's application to the World Bank's Technology Innovation Office Manager position. Features a RAG (Retrieval Augmented Generation) chatbot that answers questions about the candidate using her actual application materials (CV, cover letter, performance reviews, etc.).
+An interactive portfolio website for Holly Krambeck's application to the Anthropic Institute's Member of Analytical Staff position. Features a RAG (Retrieval Augmented Generation) chatbot that answers questions about the candidate using her actual application materials (CV, cover letter, performance reviews, etc.).
 
 ---
 
@@ -47,7 +47,7 @@ ES module entry point. Waits for `DOMContentLoaded`, then instantiates `HollyCha
 The `HollyChatbot` class. Manages password state (stored in memory, never persisted), DOM references, and conversation history. Key methods:
 - `init()` — attaches event listeners to the send button and input field
 - `handleSend()` — validates input, checks for stored password, displays messages, calls `generateResponse()`; handles 401 re-auth
-- `requestPassword(input)` — stores pending query, prompts for password; on second call, POSTs to `/auth` and stores the password in `this.password` on success
+- `requestPassword(input)` — stores pending query, prompts for password; on second call, POSTs to `/unlock` and stores the password in `this.password` on success
 - `generateResponse(message)` — calls `getServerResponse()` with the stored password; falls back to static message on non-auth errors
 - `typeOutResponse(response)` — character-by-character animation with live markdown rendering; appends sources block on completion
 - `addMessage(text, sender)` — creates and appends a chat message div with markdown-to-HTML conversion
@@ -66,9 +66,9 @@ Shared utility functions:
 - `cosineSimilarity(vecA, vecB)` — dot product divided by product of magnitudes; used for embedding search
 
 ### `server.js`
-Node.js HTTP server (no framework). Listens on `PORT` (default 8000). The OpenAI API key and RAG pipeline live entirely here — the key is never sent to the browser. Routes:
-- `POST /auth` — validates the user's password against `CHATBOT_PASSWORD`; returns 200 or 401. Used for the login step only.
-- `POST /chat` — validates password, then runs the full RAG pipeline (embed query → cosine search → GPT-4o) and returns `{ answer, sources }`. Returns 401 if password is wrong, 503 if API key is not configured.
+Node.js HTTP server (no framework). Listens on `PORT` (default 8000). Both API keys and the RAG pipeline live entirely here — keys are never sent to the browser. OpenAI is used for embeddings only; Anthropic Claude handles chat completions. Routes:
+- `POST /unlock` — validates the user's password against `CHATBOT_PASSWORD`; returns 200 or 401. Used for the login step only.
+- `POST /chat` — validates password, then runs the full RAG pipeline (embed query via OpenAI → cosine search → Claude `claude-sonnet-4-6`) and returns `{ answer, sources }`. Returns 401 if password is wrong, 503 if either API key is not configured.
 - `GET *` — serves static files
 
 ### `generate-embeddings.js`
@@ -102,13 +102,13 @@ index.html
         ├── chatbot-utils.js        (UI helpers)
         └── chatbot-responses.js    (thin client → POST /chat)
 
-server.js                           (API key never leaves here)
+server.js                           (API keys never leave here)
 ├── Serves static files
-├── POST /auth      (password validation)
+├── POST /unlock    (password validation)
 ├── POST /chat      (password check + full RAG pipeline)
 │   ├── OpenAI Embeddings API  (text-embedding-3-small)
 │   ├── cosine similarity search (knowledge-base.json)
-│   └── OpenAI Chat API        (gpt-4o)
+│   └── Anthropic API          (claude-sonnet-4-6)
 └── knowledge-base.json        (loaded at startup, server-side only)
 
 Build-time pipeline (run manually):
@@ -139,7 +139,8 @@ Build-time pipeline (run manually):
 
 | Package | Version | Purpose |
 |---|---|---|
-| `openai` | ^5.10.1 | OpenAI SDK — embeddings and chat completions |
+| `openai` | ^5.10.1 | OpenAI SDK — embeddings only |
+| `@anthropic-ai/sdk` | ^0.80.0 | Anthropic SDK — Claude chat completions |
 | `node-fetch` | ^3.3.2 | HTTP requests from Node |
 | `mammoth` | ^1.9.1 | DOCX text extraction |
 | `pdfjs-dist` | ^3.11.174 | PDF text extraction |
@@ -157,7 +158,8 @@ Build-time pipeline (run manually):
 
 | Variable | Required | Description |
 |---|---|---|
-| `OPENAI_API_KEY` | Yes | OpenAI API key; injected into the frontend at runtime |
+| `OPENAI_API_KEY` | Yes | OpenAI API key; used server-side for embeddings only |
+| `ANTHROPIC_API_KEY` | Yes | Anthropic API key; used server-side for Claude chat completions |
 | `CHATBOT_PASSWORD` | Yes | Password users must enter to activate the chatbot |
 | `PORT` | No | HTTP server port (default: 8000) |
 

@@ -4,6 +4,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import OpenAI from 'openai';
+import Anthropic from '@anthropic-ai/sdk';
 
 // Setup __dirname in ESM
 const __filename = fileURLToPath(import.meta.url);
@@ -11,9 +12,12 @@ const __dirname = path.dirname(__filename);
 
 const PORT = process.env.PORT || 8000;
 const OPENAI_API_KEY = process.env.OPENAI_API_KEY;
+const ANTHROPIC_API_KEY = process.env.ANTHROPIC_API_KEY;
 const CHATBOT_PASSWORD = process.env.CHATBOT_PASSWORD;
 
+// OpenAI used for embeddings only (Anthropic has no embeddings API)
 const openai = OPENAI_API_KEY ? new OpenAI({ apiKey: OPENAI_API_KEY }) : null;
+const anthropic = ANTHROPIC_API_KEY ? new Anthropic({ apiKey: ANTHROPIC_API_KEY }) : null;
 
 // Load knowledge base once at startup
 let knowledgeBase = [];
@@ -66,10 +70,7 @@ async function runRAG(message, history) {
     .map(c => `(${chunkLabel(c.type)}):\n${c.text}`)
     .join('\n\n');
 
-  const messages = [
-    {
-      role: 'system',
-      content: `You are Holly Krambeck's AI assistant, helping her apply for the ITS Technology and Innovation Manager role at the World Bank.
+  const systemPrompt = `You are Holly Krambeck's AI research assistant, helping her apply for the Member of Analytical Staff role at the Anthropic Institute.
 
 Use ONLY the context provided below — which includes her CV, performance reviews, and the job description — to answer user queries.
 
@@ -84,19 +85,20 @@ Use ONLY the context provided below — which includes her CV, performance revie
 - Completely free of speculation or guesswork
 
 Context:
-${context}`
-    },
-    ...history,
-    { role: 'user', content: message }
-  ];
+${context}`;
 
-  const completion = await openai.chat.completions.create({
-    model: 'gpt-4o',
-    messages,
-    temperature: 0.3
+  const completion = await anthropic.messages.create({
+    model: 'claude-sonnet-4-6',
+    max_tokens: 1024,
+    temperature: 0.3,
+    system: systemPrompt,
+    messages: [
+      ...history,
+      { role: 'user', content: message }
+    ]
   });
 
-  const answer = completion.choices[0].message.content.trim();
+  const answer = completion.content[0].text.trim();
   const sources = topChunks.map(chunk => ({
     label: chunkLabel(chunk.type),
     source: chunk.source,
@@ -134,7 +136,7 @@ const mimeTypes = {
 const server = http.createServer(async (req, res) => {
 
   // 🔐 Password-only validation (used during login step)
-  if (req.method === 'POST' && req.url === '/auth') {
+  if (req.method === 'POST' && req.url === '/unlock') {
     try {
       const data = await readBody(req);
       if (!CHATBOT_PASSWORD || data.password !== CHATBOT_PASSWORD) {
@@ -164,9 +166,9 @@ const server = http.createServer(async (req, res) => {
         return res.end(JSON.stringify({ error: 'Missing message' }));
       }
 
-      if (!OPENAI_API_KEY) {
+      if (!OPENAI_API_KEY || !ANTHROPIC_API_KEY) {
         res.writeHead(503, { 'Content-Type': 'application/json' });
-        return res.end(JSON.stringify({ error: 'OpenAI API key not configured on server' }));
+        return res.end(JSON.stringify({ error: 'API keys not configured on server' }));
       }
 
       const result = await runRAG(data.message, data.history || []);
@@ -201,7 +203,8 @@ server.listen(PORT, () => {
   console.log('🚀 Server');
   console.log('==========================================');
   console.log(`📡 Running on http://localhost:${PORT}`);
-  console.log(`🔑 OpenAI API Key: ${OPENAI_API_KEY ? 'Found ✅' : 'Not set ⚠️'}`);
+  console.log(`🔑 OpenAI API Key (embeddings): ${OPENAI_API_KEY ? 'Found ✅' : 'Not set ⚠️'}`);
+  console.log(`🤖 Anthropic API Key (Claude): ${ANTHROPIC_API_KEY ? 'Found ✅' : 'Not set ⚠️'}`);
   console.log(`🔐 Chatbot Password: ${CHATBOT_PASSWORD ? 'Set ✅' : 'Not set ⚠️'}`);
   console.log('\n⏹️  Press Ctrl+C to stop the server');
 });
